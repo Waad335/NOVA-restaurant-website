@@ -58,19 +58,19 @@ export function CustomCursor() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[110]">
       <motion.div
-        className="absolute left-0 top-0 rounded-full border border-lavender/70 mix-blend-difference"
+        className="absolute left-0 top-0 rounded-full border border-cloud/50"
         style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
         animate={{
           width: hovering ? 64 : 34,
           height: hovering ? 64 : 34,
           opacity: visible ? 1 : 0,
-          backgroundColor: hovering ? "rgba(197,166,255,0.16)" : "rgba(197,166,255,0)",
+          backgroundColor: hovering ? "rgba(31,74,51,0.12)" : "rgba(31,74,51,0)",
           scale: pressed ? 0.85 : 1,
         }}
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       />
       <motion.div
-        className="absolute left-0 top-0 size-1.5 rounded-full bg-cyan shadow-[0_0_10px_#00d9ff]"
+        className="absolute left-0 top-0 size-1.5 rounded-full bg-violet"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
         animate={{ opacity: visible ? 1 : 0, scale: hovering ? 0 : 1 }}
         transition={{ duration: 0.2 }}

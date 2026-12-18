@@ -124,7 +124,7 @@ export function Modal({
             className={cn(
               "relative z-10 w-full overflow-y-auto overscroll-contain outline-none",
               variant === "panel"
-                ? "max-h-[92svh] max-w-4xl rounded-t-3xl border border-white/10 bg-space-2 sm:rounded-3xl"
+                ? "max-h-[92svh] max-w-4xl rounded-t-3xl border border-cloud/10 bg-space-2 sm:rounded-3xl"
                 : "h-full max-h-none max-w-none",
               className,
             )}
@@ -137,7 +137,7 @@ export function Modal({
               onClick={onClose}
               aria-label="Close"
               data-cursor="hover"
-              className="absolute right-4 top-4 z-30 grid size-11 place-items-center rounded-full bg-space/70 text-cloud ring-1 ring-white/15 backdrop-blur transition hover:bg-violet hover:ring-violet"
+              className="absolute right-4 top-4 z-30 grid size-11 place-items-center rounded-full bg-space/70 text-cloud ring-1 ring-cloud/15 backdrop-blur transition hover:bg-violet hover:text-space hover:ring-violet"
             >
               <X className="size-5" aria-hidden="true" />
             </button>

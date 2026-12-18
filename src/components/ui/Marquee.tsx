@@ -7,7 +7,7 @@ export function Marquee() {
       {WORDS.map((w) => (
         <span key={w} className="flex items-center gap-10 whitespace-nowrap">
           <span className="font-display text-[clamp(1.6rem,3.4vw,3rem)] font-bold uppercase text-cloud/90">{w}</span>
-          <svg viewBox="0 0 24 24" className="size-6 text-cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="size-6 text-violet" aria-hidden="true">
             <path fill="currentColor" d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0Z" />
           </svg>
         </span>
@@ -15,7 +15,7 @@ export function Marquee() {
     </div>
   );
   return (
-    <div aria-hidden="true" className="relative overflow-hidden border-y border-white/10 bg-space-2/60 py-6">
+    <div aria-hidden="true" className="theme-forest relative overflow-hidden border-y border-cloud/10 bg-space py-6">
       <div className="flex w-max motion-safe:animate-marquee">
         {row}
         {row}

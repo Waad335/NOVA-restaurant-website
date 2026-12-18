@@ -1,6 +1,6 @@
 # NOVA: Taste Beyond Reality
 
-A cinematic, futuristic fine-dining website built as a **portfolio project**.
+A cinematic fine-dining website in warm beige and deep forest green, built as a **portfolio project**.
 NOVA is a **fictional restaurant**: the menu, prices, opening hours, contact details and reviews are demo content, and the reservation flow saves bookings only in the visitor's browser.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![Tailwind](https://img.shields.io/badge/Tailwind-v4-38bdf8)
@@ -13,7 +13,7 @@ NOVA is a **fictional restaurant**: the menu, prices, opening hours, contact det
 | --- | --- |
 | **Preloader** | Animated NOVA mark and wordmark with a progress counter that tracks real loading (fonts and window load). It's skippable, shorter on repeat visits, and has a CSS backstop so a JS failure never hides the page. |
 | **Navigation** | Floating glass nav with an animated active-section pill, hide-on-scroll-down, full-screen mobile menu and Lenis smooth scrolling. |
-| **Hero** | A React Three Fiber "molecular dish" orb (distorted sphere, light rings, orbiting pearls, sparkles) that leans toward the pointer, a masked photo portal, mouse and scroll parallax, drifting gradient light, split-text headline and magnetic buttons. Mobile and reduced-motion users get a CSS orb instead. |
+| **Hero** | An arched photo portal revealed with a mask, a rotating restaurant seal ("Seasonal tasting • Chef's table • Fine dining") with a herb sprig that tilts toward the pointer, drifting leaves at different parallax depths, scroll parallax, split-text headline and magnetic buttons. |
 | **Menu** | 16 dishes in 5 categories. It has category filters, multi-word search (name, ingredients, tags), sorting, favorites saved in `localStorage` and synced across tabs, a favorites-only view, a detail modal, an empty state and 3D tilt cards. |
 | **Signature experience** | A desktop pinned GSAP ScrollTrigger stage. Clip-path image wipes, a parallax zoom, cross-fading copy and progress bars are scrubbed and snapped. Mobile and reduced motion get a stacked layout. |
 | **Our story** | An editorial manifesto whose words light up as you scroll, plus masked image reveals with inner parallax and stats. |
@@ -25,7 +25,7 @@ NOVA is a **fictional restaurant**: the menu, prices, opening hours, contact det
 
 ## Tech stack
 
-Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · GSAP + ScrollTrigger (`@gsap/react`) · Three.js / React Three Fiber / drei · Lenis · Lucide icons.
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · GSAP + ScrollTrigger (`@gsap/react`) · Lenis · Lucide icons.
 Fonts (Syne and Manrope) are self-hosted with `next/font/local`, with no external requests.
 
 ## Getting started
@@ -72,7 +72,7 @@ src/
 ├─ components/
 │  ├─ layout/               # Navbar, Footer, Preloader, SmoothScroll, CustomCursor, Logo, MotionProvider
 │  ├─ sections/             # Hero, MenuSection, SignatureExperience, Story, Gallery, Testimonials, Reservation
-│  ├─ hero/NovaOrb.tsx      # React Three Fiber scene (lazy-loaded, client only)
+│  ├─ hero/HeroEmblem.tsx   # rotating seal + floating leaves (pointer parallax)
 │  ├─ menu/                 # MenuCard, DishModal
 │  └─ ui/                   # MagneticButton, TiltCard, SplitText, Modal, SectionHeading, DemoNote, Marquee, NovaImage
 ├─ data/                    # menu.ts, content.ts (signature, gallery, testimonials), site.ts (nav, hours, contact)
@@ -123,13 +123,19 @@ The `out/` folder is fully static and uses relative asset paths, so it works at 
 - Skip link, semantic landmarks, labelled controls, `aria-pressed` and `aria-current` states, and live regions for filter results and form status.
 - Modals trap focus, close on Esc and return focus to the element that opened them. The lightbox supports arrow and Home/End keys.
 - Form errors are linked with `aria-describedby`, and the first invalid field gets focus on submit.
-- Reduced motion turns off Lenis, the 3D canvas, parallax, pinning, the cursor, the magnetic and tilt effects, autoplay and split-text.
-- The Three.js scene is code-split (`next/dynamic`, `ssr: false`), only loads on desktop with WebGL, and stops rendering when the hero is off-screen.
+- Reduced motion turns off Lenis, the rotating seal and drifting leaves, parallax, pinning, the cursor, the magnetic and tilt effects, autoplay and split-text.
 - `next/image` with responsive `sizes`, a high-priority hero image and lazy loading everywhere else.
 
-### Known console message
+## Colours
 
-React Three Fiber currently logs `THREE.Clock: This module has been deprecated` (from inside the library, with Three r180+). It's harmless and will go away when R3F switches to `THREE.Timer`.
+| Role | Light sections | Forest sections (`.theme-forest`) |
+| --- | --- | --- |
+| Background | Beige `#F3ECDF` | Forest `#142B1E` |
+| Text | Deep green `#17321F` | Beige `#F3ECDF` |
+| Buttons / fills | Green `#1F4A33` | Brass `#C8A66A` |
+| Accent labels | Brown-brass `#7A5C30` | Light brass `#D9C29A` |
+
+The tokens live in `src/app/globals.css`. Add `theme-forest` to any section to flip it to the dark-green variant.
 
 ---
 

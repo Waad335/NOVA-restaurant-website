@@ -68,7 +68,7 @@ export function SignatureExperience() {
   );
 
   return (
-    <section id="experience" ref={root} aria-label="Signature experience" className="relative bg-space">
+    <section id="experience" ref={root} aria-label="Signature experience" className="theme-forest relative bg-space">
       <div className="container-nova pb-14 pt-28 sm:pt-36">
         <SectionHeading
           label="The signature experience"
@@ -80,16 +80,16 @@ export function SignatureExperience() {
       {/* ── Desktop pinned stage ── */}
       <div data-stage className={cn("relative h-screen overflow-hidden", reduced ? "hidden" : "hidden lg:block")}>
         <div className="container-nova grid h-full grid-cols-[1.25fr_1fr] items-center gap-14 py-[10vh]">
-          <div className="relative h-full overflow-hidden rounded-[36px] ring-1 ring-white/10">
+          <div className="relative h-full overflow-hidden rounded-[36px] ring-1 ring-cloud/10">
             {SIGNATURE_DISHES.map((dish, i) => (
               <div key={dish.id} data-sig-image className="absolute inset-0 overflow-hidden" style={{ zIndex: i }}>
                 <div data-sig-inner className="absolute inset-0 will-change-transform">
                   <NovaImage src={dish.image.src} alt={dish.image.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-tr from-space/70 via-transparent to-violet/20" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-space/60 via-transparent to-transparent" />
               </div>
             ))}
-            <div className="pointer-events-none absolute inset-0 z-10 rounded-[36px] ring-1 ring-inset ring-white/10" />
+            <div className="pointer-events-none absolute inset-0 z-10 rounded-[36px] ring-1 ring-inset ring-cloud/10" />
           </div>
 
           <div className="relative h-[60%]">
@@ -105,7 +105,7 @@ export function SignatureExperience() {
                 <p className="mt-6 max-w-md text-lg leading-relaxed text-mist">{dish.copy}</p>
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {dish.notes.map((note) => (
-                    <li key={note} className="rounded-full border border-white/12 px-3.5 py-1.5 text-sm text-cloud/90">
+                    <li key={note} className="rounded-full border border-cloud/12 px-3.5 py-1.5 text-sm text-cloud/90">
                       {note}
                     </li>
                   ))}
@@ -118,7 +118,7 @@ export function SignatureExperience() {
         <div aria-hidden="true" className="container-nova absolute inset-x-0 bottom-[4vh] flex gap-3">
           {SIGNATURE_DISHES.map((dish) => (
             <div key={dish.id} className="flex-1">
-              <div className="h-px w-full overflow-hidden bg-white/10">
+              <div className="h-px w-full overflow-hidden bg-cloud/10">
                 <div data-sig-bar className="h-px origin-left bg-gradient-to-r from-violet to-cyan" />
               </div>
               <p className="mt-2 text-xs text-mist">
@@ -157,7 +157,7 @@ export function SignatureExperience() {
               <p className="mt-5 leading-relaxed text-mist">{dish.copy}</p>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {dish.notes.map((note) => (
-                  <li key={note} className="rounded-full border border-white/12 px-3 py-1.5 text-sm text-cloud/90">
+                  <li key={note} className="rounded-full border border-cloud/12 px-3 py-1.5 text-sm text-cloud/90">
                     {note}
                   </li>
                 ))}

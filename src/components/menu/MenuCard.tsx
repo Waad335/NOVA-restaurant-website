@@ -31,7 +31,7 @@ export const MenuCard = forwardRef<HTMLLIElement, MenuCardProps>(function MenuCa
       className="list-none"
     >
       <TiltCard max={6} className="group h-full rounded-[28px]">
-        <article className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 bg-space-2/80 transition-colors duration-500 hover:border-lavender/40">
+        <article className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-cloud/10 bg-space-2/80 transition-colors duration-500 hover:border-lavender/40">
           <button
             type="button"
             onClick={() => onOpen(item)}
@@ -67,7 +67,7 @@ export const MenuCard = forwardRef<HTMLLIElement, MenuCardProps>(function MenuCa
             data-cursor="hover"
             className={cn(
               "absolute right-4 top-4 z-30 grid size-11 place-items-center rounded-full backdrop-blur transition",
-              favorite ? "bg-violet text-white shadow-[0_0_20px_rgba(118,87,255,.7)]" : "bg-space/60 text-cloud hover:bg-space/90",
+              favorite ? "bg-violet text-space shadow-[0_0_20px_rgba(31,74,51,.7)]" : "bg-space/60 text-cloud hover:bg-space/90",
             )}
           >
             <motion.span key={String(favorite)} initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 15 }}>
@@ -84,7 +84,7 @@ export const MenuCard = forwardRef<HTMLLIElement, MenuCardProps>(function MenuCa
             <div className="mt-auto flex items-center justify-between pt-6">
               <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
                 {item.tags.slice(0, 2).map((tag) => (
-                  <li key={tag} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-mist">
+                  <li key={tag} className="rounded-full border border-cloud/10 px-2.5 py-1 text-[11px] text-mist">
                     {tag}
                   </li>
                 ))}

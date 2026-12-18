@@ -39,13 +39,13 @@ export function DishModal({ item, open, onClose, favorite, onToggleFavorite, onR
             <p className="mt-6 leading-relaxed text-mist">{item.story}</p>
 
             <dl className="mt-7 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-2xl border border-white/10 p-4">
+              <div className="rounded-2xl border border-cloud/10 p-4">
                 <dt className="flex items-center gap-2 text-mist">
                   <Clock className="size-4 text-lavender" aria-hidden="true" /> Prep time
                 </dt>
                 <dd className="mt-1 font-semibold text-cloud">{item.prepMinutes} min</dd>
               </div>
-              <div className="rounded-2xl border border-white/10 p-4">
+              <div className="rounded-2xl border border-cloud/10 p-4">
                 <dt className="flex items-center gap-2 text-mist">
                   <Wine className="size-4 text-lavender" aria-hidden="true" /> Pairs with
                 </dt>
@@ -58,7 +58,7 @@ export function DishModal({ item, open, onClose, favorite, onToggleFavorite, onR
             </h4>
             <ul className="mt-3 flex flex-wrap gap-2">
               {item.ingredients.map((ing) => (
-                <li key={ing} className="rounded-full bg-white/5 px-3 py-1.5 text-xs text-cloud ring-1 ring-white/10">
+                <li key={ing} className="rounded-full bg-cloud/5 px-3 py-1.5 text-xs text-cloud ring-1 ring-cloud/10">
                   {ing}
                 </li>
               ))}
@@ -81,7 +81,7 @@ export function DishModal({ item, open, onClose, favorite, onToggleFavorite, onR
                 data-cursor="hover"
                 className={cn(
                   "inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold transition",
-                  favorite ? "bg-violet text-white" : "border border-white/15 text-cloud hover:border-lavender",
+                  favorite ? "bg-violet text-space" : "border border-cloud/15 text-cloud hover:border-lavender",
                 )}
               >
                 <Heart className={cn("size-4", favorite && "fill-current")} aria-hidden="true" />
@@ -91,7 +91,7 @@ export function DishModal({ item, open, onClose, favorite, onToggleFavorite, onR
                 type="button"
                 onClick={onReserve}
                 data-cursor="hover"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cloud px-5 text-sm font-semibold text-space transition hover:bg-white"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cloud px-5 text-sm font-semibold text-space transition hover:bg-violet"
               >
                 <CalendarCheck className="size-4" aria-hidden="true" />
                 Reserve a table

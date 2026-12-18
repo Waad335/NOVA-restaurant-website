@@ -29,10 +29,10 @@ export function Testimonials() {
   const t = TESTIMONIALS[index];
 
   return (
-    <section id="testimonials" aria-label="Guest notes" className="relative overflow-hidden py-28 sm:py-36">
+    <section id="testimonials" aria-label="Guest notes" className="theme-forest relative overflow-hidden py-28 sm:py-36">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="nova-grid absolute inset-0 opacity-50" />
-        <div className="absolute left-1/2 top-1/2 size-[50vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/15 blur-[140px]" />
+        <div className="absolute left-1/2 top-1/2 size-[50vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lavender/10 blur-[140px]" />
       </div>
 
       <div
@@ -79,7 +79,7 @@ export function Testimonials() {
                   <Star
                     key={i}
                     aria-hidden="true"
-                    className={cn("size-4", i < t.rating ? "fill-cyan text-cyan" : "text-white/20")}
+                    className={cn("size-4", i < t.rating ? "fill-cyan text-cyan" : "text-cloud/20")}
                   />
                 ))}
               </div>
@@ -89,7 +89,7 @@ export function Testimonials() {
               <figcaption className="mt-8 flex items-center justify-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan font-display text-sm font-bold text-white"
+                  className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan font-display text-sm font-bold text-space"
                 >
                   {t.name.split(" ").pop()?.[0]}
                 </span>
@@ -108,7 +108,7 @@ export function Testimonials() {
             onClick={() => go(-1)}
             aria-label="Previous review"
             data-cursor="hover"
-            className="grid size-12 place-items-center rounded-full border border-white/15 text-cloud transition hover:border-cyan hover:bg-cyan/10"
+            className="grid size-12 place-items-center rounded-full border border-cloud/15 text-cloud transition hover:border-cyan hover:bg-cyan/10"
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
@@ -125,7 +125,7 @@ export function Testimonials() {
                 <span
                   className={cn(
                     "block h-1.5 rounded-full transition-all duration-500",
-                    i === index ? "w-6 bg-cyan" : "w-1.5 bg-white/30",
+                    i === index ? "w-6 bg-cyan" : "w-1.5 bg-cloud/30",
                   )}
                 />
               </button>
@@ -136,7 +136,7 @@ export function Testimonials() {
             onClick={() => go(1)}
             aria-label="Next review"
             data-cursor="hover"
-            className="grid size-12 place-items-center rounded-full border border-white/15 text-cloud transition hover:border-cyan hover:bg-cyan/10"
+            className="grid size-12 place-items-center rounded-full border border-cloud/15 text-cloud transition hover:border-cyan hover:bg-cyan/10"
           >
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>

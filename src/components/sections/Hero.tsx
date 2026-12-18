@@ -2,43 +2,16 @@
 
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDownRight, CalendarCheck, UtensilsCrossed } from "lucide-react";
-import dynamic from "next/dynamic";
-import { useRef, useSyncExternalStore, type PointerEvent } from "react";
+import { useRef, type PointerEvent } from "react";
+import { FloatingLeaf, HeroEmblem } from "@/components/hero/HeroEmblem";
 import { DemoNote } from "@/components/ui/DemoNote";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { NovaImage } from "@/components/ui/NovaImage";
 import { SplitText } from "@/components/ui/SplitText";
 import { SITE } from "@/data/site";
-import { useIsDesktop, useReducedMotion } from "@/hooks/useMediaQuery";
+import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { useIntroDone } from "@/lib/intro";
 import { scrollToSection } from "@/lib/scroll";
-
-// Three.js is heavy: load it only on the client, only when it will be shown.
-const NovaOrb = dynamic(() => import("@/components/hero/NovaOrb"), { ssr: false });
-
-function hasWebGL() {
-  try {
-    const canvas = document.createElement("canvas");
-    return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
-const subscribeNoop = () => () => {};
-
-/** Lightweight CSS stand-in for the 3D orb on mobile / reduced motion. */
-function OrbFallback() {
-  return (
-    <div aria-hidden="true" className="relative size-full">
-      <div className="absolute inset-[22%] rounded-full bg-[radial-gradient(circle_at_32%_28%,#e9dcff_0%,#a78bff_22%,#7657ff_48%,#2a1680_78%,#120a35_100%)] shadow-[0_0_80px_rgba(118,87,255,.55),inset_-20px_-30px_60px_rgba(0,0,0,.45)]" />
-      <div className="absolute inset-[8%] rotate-[-18deg] scale-y-[0.32] rounded-full border border-cyan/70 shadow-[0_0_24px_rgba(0,217,255,.6)] motion-safe:animate-spin-slow" />
-      <div className="absolute inset-[2%] rotate-[12deg] scale-y-[0.3] rounded-full border border-lavender/40" />
-      <span className="absolute left-[14%] top-[44%] size-3 rounded-full bg-cyan shadow-[0_0_14px_#00d9ff]" />
-      <span className="absolute right-[12%] top-[56%] size-2 rounded-full bg-lavender" />
-      <span className="absolute right-[26%] top-[30%] size-1.5 rounded-full bg-cloud" />
-    </div>
-  );
-}
 
 const STATS = [
   { value: "9", label: "course tasting journey" },
@@ -50,9 +23,6 @@ export function Hero() {
   const section = useRef<HTMLElement>(null);
   const introDone = useIntroDone();
   const reduced = useReducedMotion();
-  const desktop = useIsDesktop();
-  const webgl = useSyncExternalStore(subscribeNoop, hasWebGL, () => false);
-  const show3D = desktop && !reduced && webgl;
 
   // Mouse parallax
   const mx = useMotionValue(0);
@@ -94,16 +64,16 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="nova-grid absolute inset-0 opacity-70" />
         <motion.div style={{ x: glowX, y: glowY }} className="absolute inset-0">
-          <div className="absolute -left-[10%] top-[10%] size-[46vmax] rounded-full bg-violet/30 blur-[120px] motion-safe:animate-drift" />
-          <div className="absolute right-[-8%] top-[30%] size-[34vmax] rounded-full bg-cyan/20 blur-[120px] motion-safe:animate-drift-slow" />
-          <div className="absolute bottom-[-20%] left-[30%] size-[30vmax] rounded-full bg-lavender/15 blur-[120px] motion-safe:animate-drift" />
+          <div className="absolute -left-[10%] top-[10%] size-[46vmax] rounded-full bg-lavender/15 blur-[120px] motion-safe:animate-drift" />
+          <div className="absolute right-[-8%] top-[30%] size-[34vmax] rounded-full bg-cyan/10 blur-[120px] motion-safe:animate-drift-slow" />
+          <div className="absolute bottom-[-20%] left-[30%] size-[30vmax] rounded-full bg-violet/10 blur-[120px] motion-safe:animate-drift" />
         </motion.div>
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-space" />
       </div>
 
       {/* Mobile: photo as a dim backdrop */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 lg:hidden">
-        <NovaImage src="/images/hero-salmon.jpg" alt="" fill sizes="100vw" className="object-cover object-[60%_center] opacity-30" />
+        <NovaImage src="/images/hero-salmon.jpg" alt="" fill sizes="100vw" className="object-cover object-[60%_center] opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-b from-space/70 via-space/60 to-space" />
       </div>
 
@@ -131,24 +101,35 @@ export function Hero() {
             className="object-cover object-[58%_center]"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-space via-space/10 to-violet/30 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-br from-violet/25 via-transparent to-cyan/20" />
-        <div className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/15" />
-        <p className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs text-cloud/80">
+        <div className="absolute inset-0 bg-gradient-to-t from-cloud/75 via-transparent to-transparent" />
+        <div className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-cloud/15" />
+        <p className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs font-medium text-space/90">
           <span>Orbit Salmon · Signature</span>
           <span className="tabular-nums">No. 02</span>
         </p>
       </motion.div>
 
-      {/* ── 3D object ── */}
+      {/* ── Restaurant seal + drifting leaves ── */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={introDone ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-        transition={{ duration: 1.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, scale: 0.6, rotate: -40 }}
+        animate={introDone ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.6, rotate: -40 }}
+        transition={{ duration: 1.4, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
         style={{ y: portalY }}
-        className="pointer-events-none absolute bottom-[20vh] right-[-18vw] size-[62vw] max-w-[620px] opacity-50 sm:right-[-6vw] sm:size-[48vw] lg:bottom-auto lg:right-[23vw] lg:top-[47vh] lg:size-[min(30vw,460px)] lg:opacity-100"
+        className="pointer-events-none absolute bottom-[21vh] right-4 z-10 size-28 sm:size-36 lg:bottom-auto lg:right-[calc(4vw_+_min(32vw,520px)_-_96px)] lg:top-[calc(87vh_-_250px)] lg:size-48"
       >
-        {show3D ? <NovaOrb /> : <OrbFallback />}
+        <HeroEmblem sx={sx} sy={sy} />
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: introDone ? 1 : 0 }}
+        transition={{ duration: 1.6, delay: 1.1 }}
+        style={{ y: portalY }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <FloatingLeaf sx={sx} sy={sy} depth={-40} tone="brass" className="right-[3vw] top-[9vh] hidden size-14 lg:block" />
+        <FloatingLeaf sx={sx} sy={sy} depth={55} flip className="right-[calc(4vw_+_min(32vw,520px)_-_28px)] top-[17vh] hidden size-16 lg:block" />
+        <FloatingLeaf sx={sx} sy={sy} depth={70} className="bottom-[5vh] right-[2vw] hidden size-20 lg:block" />
+        <FloatingLeaf sx={sx} sy={sy} depth={30} tone="brass" flip className="right-5 top-24 size-10 lg:hidden" />
       </motion.div>
 
       {/* ── Copy ── */}
@@ -160,14 +141,14 @@ export function Hero() {
         <h1
           id="hero-title"
           aria-label="Enter a new dimension of taste."
-          className="mt-8 max-w-[15ch] font-display text-[clamp(1.9rem,8.4vw,6.6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.035em] lg:max-w-[9ch] lg:text-[clamp(3rem,6vw,6.4rem)]"
+          className="mt-8 max-w-[15ch] font-display text-[clamp(1.9rem,8.4vw,6.6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.035em] lg:max-w-[9ch] lg:text-[clamp(3rem,5.5vw,6rem)]"
         >
           <SplitText text="Enter a new" play={introDone} delay={0.15} className="block" />
           <SplitText
             text="dimension"
             play={introDone}
             delay={0.3}
-            className="block text-transparent [-webkit-text-stroke:1.5px_#C5A6FF] [text-shadow:0_0_40px_rgba(118,87,255,.35)]"
+            className="block text-transparent [-webkit-text-stroke:1.5px_var(--color-cyan)]"
           />
           <SplitText text="of taste." play={introDone} delay={0.45} className="block" />
         </h1>
@@ -187,7 +168,7 @@ export function Hero() {
           </MagneticButton>
         </motion.div>
 
-        <motion.ul {...reveal(1)} className="mt-14 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6">
+        <motion.ul {...reveal(1)} className="mt-14 grid max-w-xl grid-cols-3 gap-4 border-t border-cloud/10 pt-6">
           {STATS.map((s) => (
             <li key={s.label}>
               <span className="block font-display text-2xl font-bold text-cloud sm:text-3xl">{s.value}</span>
@@ -208,7 +189,7 @@ export function Hero() {
         className="group absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-xs text-mist transition hover:text-cloud md:flex"
         aria-label="Scroll to the menu"
       >
-        <span className="relative flex h-11 w-7 justify-center rounded-full border border-white/25 pt-2 transition group-hover:border-cyan">
+        <span className="relative flex h-11 w-7 justify-center rounded-full border border-cloud/25 pt-2 transition group-hover:border-cyan">
           <span className="h-2 w-1 rounded-full bg-cyan motion-safe:animate-scroll-dot" />
         </span>
         <span className="flex items-center gap-1">

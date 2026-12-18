@@ -2,14 +2,22 @@
 
 /* ───────────────────────── NOVA design tokens ───────────────────────── */
 @theme {
-  --color-space: #090b13;
-  --color-space-2: #0e1120;
-  --color-space-3: #151a30;
-  --color-violet: #7657ff;
-  --color-cyan: #00d9ff;
-  --color-lavender: #c5a6ff;
-  --color-cloud: #f2f2f5;
-  --color-mist: #a9acc4;
+  /*
+   * Palette: warm beige + deep forest green, with a brass accent.
+   * Token names are semantic roles, so whole sections can switch to the
+   * dark-green variant with the `.theme-forest` class (see below).
+   *   space   → page background      cloud    → main text
+   *   mist    → secondary text       violet   → primary fill (buttons)
+   *   lavender→ labels / accents     cyan     → highlights (prices, links)
+   */
+  --color-space: #f3ecdf;
+  --color-space-2: #ebe1cf;
+  --color-space-3: #e0d3bc;
+  --color-violet: #1f4a33;
+  --color-cyan: #2e6b4a;
+  --color-lavender: #7a5c30;
+  --color-cloud: #17321f;
+  --color-mist: #56685b;
 
   --font-display: var(--font-syne), "Arial Narrow", system-ui, sans-serif;
   --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -21,6 +29,9 @@
   --animate-marquee: marquee 40s linear infinite;
   --animate-scroll-dot: scroll-dot 2.2s var(--ease-nova) infinite;
   --animate-spin-slow: spin 24s linear infinite;
+  --animate-spin-slower: spin 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite reverse;
 
   @keyframes drift {
     0% { transform: translate3d(-6%, -4%, 0) scale(1); }
@@ -30,6 +41,10 @@
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(6deg); }
   }
   @keyframes scroll-dot {
     0% { transform: translateY(0); opacity: 0; }
@@ -44,7 +59,7 @@
   html {
     background: var(--color-space);
     color: var(--color-cloud);
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 80px;
   }
@@ -60,7 +75,7 @@
 
   ::selection {
     background: var(--color-violet);
-    color: var(--color-cloud);
+    color: var(--color-space);
   }
 
   :focus-visible {
@@ -78,15 +93,27 @@
     font: inherit;
   }
 
-  /* Native date/time pickers on dark backgrounds */
   input::-webkit-calendar-picker-indicator {
-    filter: invert(0.85);
     cursor: pointer;
   }
 
   img {
     -webkit-user-drag: none;
   }
+}
+
+/* Deep forest-green sections: the same tokens, re-mapped for a dark ground */
+.theme-forest {
+  --color-space: #142b1e;
+  --color-space-2: #1a3626;
+  --color-space-3: #21402e;
+  --color-violet: #c8a66a;
+  --color-cyan: #d6b47c;
+  --color-lavender: #d9c29a;
+  --color-cloud: #f3ecdf;
+  --color-mist: #b7c2af;
+  background-color: var(--color-space);
+  color: var(--color-cloud);
 }
 
 /* ───────────────────────── Lenis ───────────────────────── */
@@ -137,7 +164,8 @@ html.lenis body {
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 

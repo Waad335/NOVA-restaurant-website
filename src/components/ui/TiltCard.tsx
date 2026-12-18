@@ -25,7 +25,7 @@ export function TiltCard({ children, className, max = 8 }: TiltCardProps) {
   const rotateY = useSpring(useTransform(px, [0, 1], [-max, max]), spring);
   const glareX = useTransform(px, (v) => `${v * 100}%`);
   const glareY = useTransform(py, (v) => `${v * 100}%`);
-  const glare = useMotionTemplate`radial-gradient(420px circle at ${glareX} ${glareY}, rgba(197,166,255,.18), transparent 45%)`;
+  const glare = useMotionTemplate`radial-gradient(420px circle at ${glareX} ${glareY}, rgba(255,250,238,.35), transparent 45%)`;
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!enabled || !ref.current) return;

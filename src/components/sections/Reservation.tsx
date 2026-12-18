@@ -74,7 +74,7 @@ function Field({
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-2 flex items-center gap-1.5 text-sm text-[#ff9db8]">
+        <p id={`${id}-error`} className="mt-2 flex items-center gap-1.5 text-sm text-[#a3392b]">
           <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
           {error}
         </p>
@@ -90,7 +90,7 @@ function Field({
 const inputClass = (invalid?: boolean) =>
   cn(
     "h-12 w-full rounded-2xl border bg-space/60 px-4 text-base text-cloud placeholder:text-mist/60 transition focus:outline-none focus:ring-2",
-    invalid ? "border-[#ff6b93]/70 focus:ring-[#ff6b93]/30" : "border-white/12 focus:border-cyan focus:ring-cyan/20",
+    invalid ? "border-[#b4442f]/70 focus:ring-[#b4442f]/30" : "border-cloud/12 focus:border-cyan focus:ring-cyan/20",
   );
 
 export function Reservation() {
@@ -190,7 +190,7 @@ export function Reservation() {
   return (
     <section id="reservations" aria-label="Reservations" className="relative overflow-hidden py-28 sm:py-36">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-40 top-20 size-[42vmax] rounded-full bg-violet/20 blur-[140px] motion-safe:animate-drift" />
+        <div className="absolute -right-40 top-20 size-[42vmax] rounded-full bg-lavender/10 blur-[140px] motion-safe:animate-drift" />
         <div className="absolute -left-40 bottom-0 size-[30vmax] rounded-full bg-cyan/10 blur-[120px]" />
       </div>
 
@@ -206,7 +206,7 @@ export function Reservation() {
             Demo mode: bookings are saved only in this browser. No restaurant receives them.
           </DemoNote>
 
-          <div className="mt-10 rounded-3xl border border-white/10 bg-space-2/60 p-6">
+          <div className="mt-10 rounded-3xl border border-cloud/10 bg-space-2/60 p-6">
             <h3 className="flex items-center gap-2 font-sans text-sm font-semibold text-lavender">
               <Clock className="size-4" aria-hidden="true" /> Seating hours (fictional)
             </h3>
@@ -221,13 +221,13 @@ export function Reservation() {
           </div>
 
           {bookings.length > 0 && (
-            <div id="my-bookings" className="mt-6 rounded-3xl border border-white/10 bg-space-2/60 p-6">
+            <div id="my-bookings" className="mt-6 rounded-3xl border border-cloud/10 bg-space-2/60 p-6">
               <h3 className="font-sans text-sm font-semibold text-lavender">
                 Your demo bookings in this browser ({bookings.length})
               </h3>
               <ul className="mt-4 space-y-3">
                 {bookings.slice(0, 5).map((b) => (
-                  <li key={b.reference} className="flex items-center justify-between gap-3 rounded-2xl bg-white/[0.03] px-4 py-3 text-sm">
+                  <li key={b.reference} className="flex items-center justify-between gap-3 rounded-2xl bg-cloud/[0.03] px-4 py-3 text-sm">
                     <span className="min-w-0">
                       <span className="block font-semibold tabular-nums text-cloud">{b.reference}</span>
                       <span className="block truncate text-mist">
@@ -241,7 +241,7 @@ export function Reservation() {
                         refreshReservations();
                       }}
                       aria-label={`Delete demo booking ${b.reference}`}
-                      className="grid size-10 shrink-0 place-items-center rounded-full text-mist transition hover:bg-white/10 hover:text-cloud"
+                      className="grid size-10 shrink-0 place-items-center rounded-full text-mist transition hover:bg-cloud/10 hover:text-cloud"
                     >
                       <Trash2 className="size-4" aria-hidden="true" />
                     </button>
@@ -254,7 +254,7 @@ export function Reservation() {
 
         {/* ── Form / confirmation ── */}
         <div className="relative self-start">
-          <div aria-hidden="true" className="absolute -inset-px rounded-[34px] bg-gradient-to-br from-violet/60 via-white/5 to-cyan/40" />
+          <div aria-hidden="true" className="absolute -inset-px rounded-[34px] bg-gradient-to-br from-violet/40 via-cloud/5 to-lavender/40" />
           <div className="relative rounded-[33px] bg-space-2 p-6 sm:p-10">
             <AnimatePresence mode="wait" initial={false}>
               {status === "success" && result ? (
@@ -272,9 +272,9 @@ export function Reservation() {
                     initial={{ scale: 0, rotate: -90 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}
-                    className="mx-auto grid size-20 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan shadow-[0_0_60px_rgba(118,87,255,.6)]"
+                    className="mx-auto grid size-20 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan shadow-[0_0_60px_rgba(31,74,51,.6)]"
                   >
-                    <Check className="size-9 text-white" strokeWidth={3} aria-hidden="true" />
+                    <Check className="size-9 text-space" strokeWidth={3} aria-hidden="true" />
                   </motion.span>
                   <h3 className="mt-8 font-display text-3xl font-bold text-cloud sm:text-4xl">Your table is held</h3>
                   <p className="mt-3 text-mist">
@@ -282,13 +282,13 @@ export function Reservation() {
                   </p>
 
                   <div className="mx-auto mt-6 flex max-w-sm items-center justify-between gap-3 rounded-2xl border border-cyan/30 bg-cyan/5 py-3 pl-5 pr-2">
-                    <span className="select-all font-display text-xl font-bold tracking-wider text-cyan sm:text-2xl">
+                    <span className="select-all whitespace-nowrap font-display text-lg font-bold tracking-wide text-cyan sm:text-xl">
                       {result.reference}
                     </span>
                     <button
                       type="button"
                       onClick={copyReference}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm text-cloud transition hover:bg-white/10"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm text-cloud transition hover:bg-cloud/10"
                     >
                       {copied === "done" ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
                       {copied === "done" ? "Copied" : "Copy"}
@@ -305,7 +305,7 @@ export function Reservation() {
                       ["Guests", String(result.guests)],
                       ["Confirmation to", result.email],
                     ].map(([k, v]) => (
-                      <div key={k} className="rounded-2xl border border-white/10 p-4">
+                      <div key={k} className="rounded-2xl border border-cloud/10 p-4">
                         <dt className="text-mist">{k}</dt>
                         <dd className="mt-1 break-words font-semibold text-cloud">{v}</dd>
                       </div>
@@ -343,15 +343,15 @@ export function Reservation() {
                         role="alert"
                         className="overflow-hidden sm:col-span-2"
                       >
-                        <div className="flex items-start gap-3 rounded-2xl border border-[#ff6b93]/40 bg-[#ff6b93]/10 p-4 text-sm text-cloud">
-                          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#ff9db8]" aria-hidden="true" />
+                        <div className="flex items-start gap-3 rounded-2xl border border-[#b4442f]/40 bg-[#b4442f]/10 p-4 text-sm text-cloud">
+                          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#a3392b]" aria-hidden="true" />
                           <span>{serviceError}</span>
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
                   {submitted && FIELD_ORDER.some((f) => errors[f]) && !serviceError && (
-                    <p role="alert" className="text-sm text-[#ff9db8] sm:col-span-2">
+                    <p role="alert" className="text-sm text-[#a3392b] sm:col-span-2">
                       Please fix the highlighted fields to continue.
                     </p>
                   )}
@@ -450,7 +450,7 @@ export function Reservation() {
                       </span>
                     </legend>
                     {!values.date || errors.date ? (
-                      <p id="res-time-hint" className="rounded-2xl border border-dashed border-white/12 p-4 text-sm text-mist">
+                      <p id="res-time-hint" className="rounded-2xl border border-dashed border-cloud/12 p-4 text-sm text-mist">
                         {values.date && errors.date ? errors.date : "Pick a date to see available seating times."}
                       </p>
                     ) : (
@@ -463,9 +463,9 @@ export function Reservation() {
                                 key={slot.time}
                                 className={cn(
                                   "relative flex h-12 items-center justify-center rounded-xl border text-sm font-medium tabular-nums transition",
-                                  !slot.available && "cursor-not-allowed border-white/5 text-mist/40 line-through",
-                                  slot.available && !checked && "cursor-pointer border-white/12 text-cloud hover:border-lavender",
-                                  checked && "border-cyan bg-cyan/15 text-white shadow-[0_0_20px_rgba(0,217,255,.25)]",
+                                  !slot.available && "cursor-not-allowed border-cloud/5 text-mist/40 line-through",
+                                  slot.available && !checked && "cursor-pointer border-cloud/12 text-cloud hover:border-lavender",
+                                  checked && "border-cyan bg-cyan/15 text-space shadow-[0_0_20px_rgba(46,107,74,.25)]",
                                   "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cyan",
                                 )}
                               >
@@ -489,7 +489,7 @@ export function Reservation() {
                           })}
                         </div>
                         {showError("time") ? (
-                          <p id="res-time-error" className="mt-2 flex items-center gap-1.5 text-sm text-[#ff9db8]">
+                          <p id="res-time-error" className="mt-2 flex items-center gap-1.5 text-sm text-[#a3392b]">
                             <AlertTriangle className="size-3.5" aria-hidden="true" /> {showError("time")}
                           </p>
                         ) : (
@@ -507,7 +507,7 @@ export function Reservation() {
                         <MessageSquare className="size-4 text-lavender" aria-hidden="true" /> Special requests
                         <span className="font-normal text-mist">(optional)</span>
                       </span>
-                      <span className={cn("text-xs tabular-nums", values.requests.length > REQUESTS_MAX ? "text-[#ff9db8]" : "text-mist")}>
+                      <span className={cn("text-xs tabular-nums", values.requests.length > REQUESTS_MAX ? "text-[#a3392b]" : "text-mist")}>
                         {values.requests.length}/{REQUESTS_MAX}
                       </span>
                     </label>
@@ -524,7 +524,7 @@ export function Reservation() {
                       className={cn(inputClass(!!showError("requests")), "h-auto resize-y py-3")}
                     />
                     {showError("requests") && (
-                      <p id="res-requests-error" className="mt-2 text-sm text-[#ff9db8]">
+                      <p id="res-requests-error" className="mt-2 text-sm text-[#a3392b]">
                         {showError("requests")}
                       </p>
                     )}

@@ -21,9 +21,9 @@ interface MagneticButtonProps {
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-cloud text-space hover:bg-white shadow-[0_0_0_1px_rgba(255,255,255,.2),0_18px_50px_-12px_rgba(118,87,255,.7)]",
-  ghost: "glass text-cloud hover:bg-white/10",
-  outline: "border border-lavender/40 text-cloud hover:border-cyan hover:text-white",
+    "bg-cloud text-space hover:bg-violet shadow-[0_18px_40px_-16px_rgba(23,50,31,.55)]",
+  ghost: "glass text-cloud hover:bg-cloud/10",
+  outline: "border border-cloud/25 text-cloud hover:border-cloud hover:bg-cloud hover:text-space",
 };
 
 /** A button that leans toward the pointer and springs back on leave. */

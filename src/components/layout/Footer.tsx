@@ -32,9 +32,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-space pt-24">
+    <footer className="theme-forest relative overflow-hidden border-t border-cloud/10 bg-space pt-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -bottom-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-violet/20 blur-[140px]" />
+        <div className="absolute -bottom-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-lavender/10 blur-[140px]" />
       </div>
 
       <div className="container-nova relative">
@@ -55,7 +55,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`${s.label} (opens in a new tab; NOVA has no real account)`}
                     data-cursor="hover"
-                    className="grid size-11 place-items-center rounded-full border border-white/10 text-mist transition hover:border-cyan hover:bg-cyan/10 hover:text-cloud"
+                    className="grid size-11 place-items-center rounded-full border border-cloud/10 text-mist transition hover:border-cyan hover:bg-cyan/10 hover:text-cloud"
                   >
                     <SocialIcon id={s.id} />
                   </a>
@@ -122,12 +122,12 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="mt-20 select-none text-center font-display text-[clamp(4rem,18vw,16.5rem)] font-extrabold leading-[0.8] tracking-[0.06em] text-transparent [-webkit-text-stroke:1px_rgba(197,166,255,.35)]"
+          className="mt-20 select-none text-center font-display text-[clamp(4rem,18vw,16.5rem)] font-extrabold leading-[0.8] tracking-[0.06em] text-transparent [-webkit-text-stroke:1px_rgba(217,194,154,.4)]"
         >
           NOVA
         </p>
 
-        <div className="flex flex-col items-center justify-between gap-6 border-t border-white/10 py-8 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-6 border-t border-cloud/10 py-8 sm:flex-row">
           <p className="text-center text-xs text-mist sm:text-left">
             © 2026 NOVA. A fictional restaurant concept made for a portfolio. Photography:
             Unsplash.

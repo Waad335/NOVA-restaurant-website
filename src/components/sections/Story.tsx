@@ -145,7 +145,7 @@ export function Story() {
           </div>
         </div>
 
-        <ul className="mt-20 grid gap-6 border-t border-white/10 pt-10 sm:grid-cols-3">
+        <ul className="mt-20 grid gap-6 border-t border-cloud/10 pt-10 sm:grid-cols-3">
           {STORY_STATS.map((stat, i) => (
             <motion.li
               key={stat.label}

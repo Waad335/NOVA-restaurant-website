@@ -84,15 +84,15 @@ export function Preloader() {
         <motion.div
           key="preloader"
           data-preloader
-          className="nova-preloader fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-space"
+          className="nova-preloader theme-forest fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-space"
           exit={reduced ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           transition={{ duration: reduced ? 0.3 : 1.1, ease: [0.76, 0, 0.24, 1] }}
         >
           {/* Ambient light */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div className="absolute left-1/2 top-1/2 size-[60vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/25 blur-[120px]" />
-            <div className="absolute left-[60%] top-[40%] size-[30vmax] rounded-full bg-cyan/15 blur-[100px]" />
+            <div className="absolute left-1/2 top-1/2 size-[60vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lavender/15 blur-[120px]" />
+            <div className="absolute left-[60%] top-[40%] size-[30vmax] rounded-full bg-cyan/10 blur-[100px]" />
           </div>
 
           <motion.div
@@ -128,9 +128,9 @@ export function Preloader() {
           </p>
 
           <div className="relative mt-10 w-[min(320px,70vw)]">
-            <div className="h-px w-full bg-white/10">
+            <div className="h-px w-full bg-cloud/10">
               <div
-                className="h-px bg-gradient-to-r from-violet via-lavender to-cyan shadow-[0_0_12px_rgba(0,217,255,.8)] transition-[width] duration-150 ease-out"
+                className="h-px bg-gradient-to-r from-violet via-lavender to-cyan shadow-[0_0_12px_rgba(214,180,124,.7)] transition-[width] duration-150 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -145,7 +145,7 @@ export function Preloader() {
           <button
             type="button"
             onClick={finish}
-            className="absolute bottom-8 right-8 rounded-full border border-white/15 px-5 py-2.5 text-sm text-mist transition hover:border-cyan hover:text-cloud"
+            className="absolute bottom-8 right-8 rounded-full border border-cloud/15 px-5 py-2.5 text-sm text-mist transition hover:border-cyan hover:text-cloud"
           >
             Skip intro
           </button>

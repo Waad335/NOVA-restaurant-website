@@ -91,7 +91,7 @@ export function Gallery() {
                   }}
                   data-cursor="hover"
                   aria-label={`Open image ${i + 1} of ${total}: ${image.caption}`}
-                  className="relative block size-full overflow-hidden rounded-[24px] ring-1 ring-white/10"
+                  className="relative block size-full overflow-hidden rounded-[24px] ring-1 ring-cloud/10"
                 >
                   <NovaImage
                     src={image.src}
@@ -100,12 +100,12 @@ export function Gallery() {
                     sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
                   />
-                  <span className="absolute inset-0 bg-gradient-to-t from-space/85 via-space/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-cloud/80 via-cloud/5 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
                   <span className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-left">
-                    <span className="translate-y-1 font-display text-lg font-semibold text-cloud transition duration-500 group-hover:translate-y-0">
+                    <span className="translate-y-1 font-display text-lg font-semibold text-space transition duration-500 group-hover:translate-y-0">
                       {image.caption}
                     </span>
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-cloud/10 text-cloud opacity-0 backdrop-blur transition duration-500 group-hover:opacity-100">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-space/20 text-space opacity-0 backdrop-blur transition duration-500 group-hover:opacity-100">
                       <Expand className="size-4" aria-hidden="true" />
                     </span>
                   </span>
@@ -146,7 +146,7 @@ export function Gallery() {
                 className="absolute inset-0 flex cursor-grab flex-col active:cursor-grabbing"
               >
                 <div className="relative flex-1">
-                  <div aria-hidden="true" className="absolute inset-0 m-auto size-10 animate-spin rounded-full border-2 border-white/10 border-t-cyan" />
+                  <div aria-hidden="true" className="absolute inset-0 m-auto size-10 animate-spin rounded-full border-2 border-cloud/10 border-t-cyan" />
                   <NovaImage
                     src={current.src}
                     alt={current.alt}
@@ -171,7 +171,7 @@ export function Gallery() {
               onClick={() => go(-1)}
               aria-label="Previous image"
               data-cursor="hover"
-              className="absolute left-0 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-space/70 text-cloud ring-1 ring-white/15 backdrop-blur transition hover:bg-violet"
+              className="absolute left-0 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-space/70 text-cloud ring-1 ring-cloud/15 backdrop-blur transition hover:bg-violet hover:text-space"
             >
               <ChevronLeft className="size-5" aria-hidden="true" />
             </button>
@@ -180,7 +180,7 @@ export function Gallery() {
               onClick={() => go(1)}
               aria-label="Next image"
               data-cursor="hover"
-              className="absolute right-0 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-space/70 text-cloud ring-1 ring-white/15 backdrop-blur transition hover:bg-violet"
+              className="absolute right-0 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-space/70 text-cloud ring-1 ring-cloud/15 backdrop-blur transition hover:bg-violet hover:text-space"
             >
               <ChevronRight className="size-5" aria-hidden="true" />
             </button>

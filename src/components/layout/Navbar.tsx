@@ -60,7 +60,7 @@ export function Navbar() {
           aria-label="Main"
           className={cn(
             "mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full px-3 py-2 pl-5 transition-all duration-500",
-            scrolled || open ? "glass shadow-[0_20px_60px_-30px_rgba(118,87,255,.6)]" : "border border-transparent",
+            scrolled || open ? "glass shadow-[0_20px_60px_-30px_rgba(31,74,51,.6)]" : "border border-transparent",
           )}
         >
           <a href="#home" onClick={go("home")} aria-label={`${SITE.name}, back to top`} data-cursor="hover" className="rounded-full">
@@ -88,7 +88,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active"
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-cloud shadow-[0_0_24px_rgba(197,166,255,.45)]"
+                      className="absolute inset-0 rounded-full bg-violet shadow-[0_6px_18px_-6px_rgba(31,74,51,.5)]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -102,7 +102,7 @@ export function Navbar() {
               href="#reservations"
               onClick={go("reservations")}
               data-cursor="hover"
-              className="hidden rounded-full bg-gradient-to-r from-violet to-[#5b3df5] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(118,87,255,.9)] transition hover:brightness-110 sm:inline-flex"
+              className="hidden rounded-full bg-violet px-5 py-2.5 text-sm font-semibold text-space shadow-[0_10px_30px_-12px_rgba(31,74,51,.7)] transition hover:bg-cloud sm:inline-flex"
             >
               Book a table
             </a>
@@ -113,7 +113,7 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid size-11 place-items-center rounded-full bg-white/5 text-cloud ring-1 ring-white/10 transition hover:bg-white/10 lg:hidden"
+              className="grid size-11 place-items-center rounded-full bg-cloud/5 text-cloud ring-1 ring-cloud/10 transition hover:bg-cloud/10 lg:hidden"
             >
               {open ? <X className="size-5" aria-hidden="true" /> : <MenuIcon className="size-5" aria-hidden="true" />}
             </button>
@@ -135,8 +135,8 @@ export function Navbar() {
             className="fixed inset-0 z-[70] flex flex-col justify-between bg-space px-6 pb-10 pt-28 lg:hidden"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-              <div className="absolute -right-20 top-10 size-96 rounded-full bg-violet/30 blur-[100px]" />
-              <div className="absolute -left-20 bottom-20 size-80 rounded-full bg-cyan/15 blur-[100px]" />
+              <div className="absolute -right-20 top-10 size-96 rounded-full bg-lavender/15 blur-[100px]" />
+              <div className="absolute -left-20 bottom-20 size-80 rounded-full bg-cyan/10 blur-[100px]" />
             </div>
             <ul className="relative space-y-1">
               {NAV_LINKS.map((link, i) => (

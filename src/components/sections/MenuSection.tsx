@@ -147,7 +147,7 @@ export function MenuSection() {
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+            <div className="flex flex-wrap items-center gap-2 border-t border-cloud/10 pt-3">
               <label className="relative flex min-w-[min(100%,16rem)] flex-1 items-center">
                 <span className="sr-only">Search the menu</span>
                 <Search className="pointer-events-none absolute left-4 size-4 text-mist" aria-hidden="true" />
@@ -156,14 +156,14 @@ export function MenuSection() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search dishes or ingredients"
-                  className="h-11 w-full rounded-full border border-white/10 bg-space/60 pl-10 pr-10 text-base text-cloud placeholder:text-mist/70 focus:border-cyan focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+                  className="h-11 w-full rounded-full border border-cloud/10 bg-space/60 pl-10 pr-10 text-base text-cloud placeholder:text-mist/70 focus:border-cyan focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-1.5 grid size-8 place-items-center rounded-full text-mist hover:bg-white/10 hover:text-cloud"
+                    className="absolute right-1.5 grid size-8 place-items-center rounded-full text-mist hover:bg-cloud/10 hover:text-cloud"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>
@@ -176,7 +176,7 @@ export function MenuSection() {
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortKey)}
-                  className="h-11 appearance-none rounded-full border border-white/10 bg-space/60 pl-10 pr-4 text-base text-cloud focus:border-cyan focus:outline-none sm:text-sm"
+                  className="h-11 appearance-none rounded-full border border-cloud/10 bg-space/60 pl-10 pr-4 text-base text-cloud focus:border-cyan focus:outline-none sm:text-sm"
                 >
                   {SORTS.map((s) => (
                     <option key={s.id} value={s.id} className="bg-space-2">
@@ -193,7 +193,7 @@ export function MenuSection() {
                 data-cursor="hover"
                 className={cn(
                   "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition",
-                  favoritesOnly ? "bg-violet text-white" : "border border-white/10 text-mist hover:text-cloud",
+                  favoritesOnly ? "bg-violet text-space" : "border border-cloud/10 text-mist hover:text-cloud",
                 )}
               >
                 <Heart className={cn("size-4", favoritesOnly && "fill-current")} aria-hidden="true" />
@@ -239,7 +239,7 @@ export function MenuSection() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="mx-auto mt-6 max-w-md rounded-3xl border border-dashed border-white/15 p-10 text-center"
+              className="mx-auto mt-6 max-w-md rounded-3xl border border-dashed border-cloud/15 p-10 text-center"
             >
               <p className="font-display text-2xl font-bold text-cloud">
                 {favoritesOnly && !favorites.length ? "No favorites yet" : "Nothing in this orbit"}
