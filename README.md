@@ -83,7 +83,7 @@ src/
    ├─ storage.ts            # safe localStorage helpers
    ├─ intro.ts              # "preloader finished" signal for hero animations
    └─ utils.ts              # cn, EGP formatting, local date helpers
-public/images/              # photos (see CREDITS.md) and SVG drink renders
+public/images/              # photos (see CREDITS.md)
 scripts/build-static.mjs    # portable static export
 ```
 
@@ -93,7 +93,7 @@ Demo functionality is kept separate from anything that would talk to a real rest
 
 - **Reservations.** The UI only talks to the `ReservationService` interface (`src/lib/reservations/types.ts`). `demo-service.ts` validates the booking, simulates latency and availability, and writes to `localStorage`. To take real bookings, implement the interface (for example with a Route Handler and a database or booking provider), wire it up in `src/lib/reservations/index.ts`, and set `NEXT_PUBLIC_RESERVATION_MODE=production`. Keep server-side validation: `validateReservation()` is shared and can run on the server too.
 - **Content.** Menu, hours, contact details, socials and reviews live in `src/data/`. Social links currently point to platform home pages because NOVA has no accounts.
-- **Images.** Food photography is from Unsplash (see `public/images/CREDITS.md`). Drink and sorbet visuals are original SVG renders.
+- **Images.** All food and drink photography is from Unsplash (see `public/images/CREDITS.md`). Most photos are stored in `public/images`; four are loaded from `images.unsplash.com`.
 
 ## Deploying to Vercel
 

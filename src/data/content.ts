@@ -85,7 +85,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: "t2",
-    quote: "Every course arrived with a small surprise. The colour-changing Violet Horizon was my favourite moment.",
+    quote: "Every course arrived with a small surprise. The blackberry Violet Horizon was my favourite moment.",
     name: "Sample guest B.",
     detail: "Demo review · Tasting menu",
     rating: 5,

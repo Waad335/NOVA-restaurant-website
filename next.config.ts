@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
     qualities: [70, 80],
     deviceSizes: [480, 640, 828, 1080, 1280, 1600],
+    // Some menu photos are loaded straight from Unsplash
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" }],
   },
   turbopack: {
     rules: {

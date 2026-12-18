@@ -20,9 +20,11 @@ They were cropped and resized for this project.
 | menu/black-hole-cake.jpg | photo-1578985545062-69928b1d9587 |
 | menu/lunar-panna-cotta.jpg | photo-1488477181946-6428a0291777 |
 | menu/amber-orbit.jpg | photo-1514362545857-3bc16c4c7d1b |
+| Violet Horizon (loaded from Unsplash) | photo-1536935338788-846bb9981813 |
+| Mint Orbit (loaded from Unsplash) | photo-1551538827-9c037cb4f32a |
+| Sunrise Press (loaded from Unsplash) | photo-1600271886742-f049cd451bba |
+| Supernova Raspberry Cake (loaded from Unsplash) | photo-1565958011703-44f9829ba187 |
 
 Each photo can be opened at `https://images.unsplash.com/<photo ID>`.
 
-The four drinks/dessert images in `renders/` (`violet-horizon.svg`,
-`cyan-pulse.svg`, `zero-g-spritz.svg`, `supernova-sorbet.svg`) are original
-illustrations made for this project.
+The last four photos are loaded directly from `images.unsplash.com` (allowed in `next.config.ts` under `images.remotePatterns`).
